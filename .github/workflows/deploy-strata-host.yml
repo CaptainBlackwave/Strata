@@ -1,0 +1,71 @@
+# Builds Strata and uploads it to strata.pbbgvault.com (ADR-0002 §1; production/release/hosting-runbook.md).
+# GitHub Pages (deploy-pages.yml) keeps running beside it as a mirror.
+#
+# Off until the owner turns it on: set the repository variable STRATA_HOST_DEPLOY to "true".
+# This repository is public, so the server's address, user and path are secrets, never written here.
+#   Secrets:   STRATA_SSH_KEY (private deploy key), STRATA_SSH_KNOWN_HOSTS (ssh-keyscan output),
+#              STRATA_SSH_TARGET (user@host), STRATA_DEPLOY_PATH (the document root, ending in /dist)
+#   Variables: ANDROID_CERT_SHA256 (upload key and Play app-signing key SHA-256, comma separated)
+name: Deploy to strata.pbbgvault.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: strata-host
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.STRATA_HOST_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Write the Android app's link file
+        env:
+          ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+        # Before the first app build there are no keys yet: deploy the site without the file.
+        run: |
+          if [ -n "$ANDROID_CERT_SHA256" ]; then node tools/android/write-assetlinks.ts
+          else echo "::warning::ANDROID_CERT_SHA256 is not set, so /.well-known/assetlinks.json is not deployed"; fi
+      - name: Set up SSH
+        env:
+          KEY: ${{ secrets.STRATA_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.STRATA_SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/strata_deploy && chmod 600 ~/.ssh/strata_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts
+      - name: Upload
+        env:
+          TARGET: ${{ secrets.STRATA_SSH_TARGET }}
+          DEST: ${{ secrets.STRATA_DEPLOY_PATH }}
+        # Two passes so a player never loads a page whose files are missing: first every file except the
+        # entry points (old hashed assets are kept for open tabs), then the page, worker and manifest.
+        run: |
+          SSH="ssh -i $HOME/.ssh/strata_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes"
+          ENTRY=(--exclude=/index.html --exclude=/sw.js --exclude=/manifest.webmanifest)
+          rsync -rlt --chmod=D755,F644 --delay-updates -e "$SSH" "${ENTRY[@]}" dist/ "$TARGET:$DEST/"
+          rsync -rlt --chmod=F644 -e "$SSH" dist/index.html dist/sw.js dist/manifest.webmanifest "$TARGET:$DEST/"
+      - name: Check the live site
+        run: |
+          set -e
+          base=https://strata.pbbgvault.com
+          for path in / /sw.js /manifest.webmanifest; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$base$path"); echo "$path $code"; test "$code" = 200
+          done
+          if [ -n "${{ vars.ANDROID_CERT_SHA256 }}" ]; then
+            curl -sf "$base/.well-known/assetlinks.json" | grep -q '"com.pbbgvault.strata"'
+          fi

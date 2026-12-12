@@ -186,3 +186,10 @@ dist/
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Android (Trusted Web Activity in android/): Gradle output and local SDK paths. Signing keys never go in git.
+android/.gradle/
+android/local.properties
+android/app/release/
+*.keystore
+*.jks
