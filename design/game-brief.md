@@ -5,10 +5,10 @@
 ## Pillars (owner-approved 2026-11-08, D29)
 1. **Calm tidy-up in short bites** (1–3 minutes early, 3–5 from level 40). Never timed, never punishing: free Undo, free Restart, no fail screens.
 2. **Always fair.** Every board is proven solvable, and the game tells you when you're stuck or lost.
-3. **Earned, never bought.** Coins, shells and cosmetics come only from play, on fixed milestones. Never random.
+3. **Earned, never bought; looks are the only thing for sale.** Coins, shells, boosters and every reward come only from play, on fixed milestones. Never random. The one exception is **cosmetic packs** (glass, caps, scenes) sold for money on Android (D245): they change how the game looks, never how it plays, and nothing earned in play is ever sold.
 4. **Warm, original and readable for everyone.** Original seaside art in every light; colour is never the only cue; any text size, touch, keyboard or screen reader.
 
-**Anti-pillars (never):** timers, lives or energy · ads, purchases or anything sold for money · random rewards (loot boxes, gacha) · mascots or story · online accounts or leaderboards (for now).
+**Anti-pillars (never):** timers, lives or energy · ads · selling anything that affects play (coins, boosters, hints, levels, skips) · random rewards (loot boxes, gacha) · mascots or story · required accounts or leaderboards. Accounts are optional and the game is complete without one (D246).
 
 ## Core loop
 - Read the jars, then tap a jar to lift it and tap another to pour its top layer.
@@ -33,9 +33,9 @@
 - **Audio:** synthesised sound effects and music, each with its own switch (roadmap C1).
 
 ## Out of scope — not building this
-- No ads, IAP, lives or energy timers. Coins exist but are earned only by play (see `design/competitive-roadmap.md` roadmap R1–R3).
-- No mascot or story. Collections and cosmetics only as milestone rewards (above), never random and never for sale.
-- No hand-authored level packs and no online features or accounts.
+- No ads, lives or energy timers. Coins exist but are earned only by play (see `design/competitive-roadmap.md` roadmap R1–R3). The only in-app purchases are cosmetic packs (D245).
+- No mascot or story. Collections and earned cosmetics are milestone rewards (above), never random and never for sale; paid cosmetic packs are separate items (D245).
+- No hand-authored level packs. No online play, chat or leaderboards. Optional accounts exist only for cloud save and owned packs (D246, `docs/architecture/adr-0002-pulse-backend-and-play-billing.md`).
 
 ## Build order
 1. Board rules and win/stuck checks, with unit tests (the core fun is all here).
