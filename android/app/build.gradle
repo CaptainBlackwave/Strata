@@ -17,15 +17,15 @@
 import groovy.json.JsonSlurper
 import groovy.xml.MarkupBuilder
 
+plugins {
+    id 'com.android.application'
+}
+
 // Strata: the version comes from the web game's package.json, so the app and the site never disagree.
 // versionCode = major * 10000 + minor * 100 + patch (0.27.0 -> 2700), which only ever grows.
 // Note: `bubblewrap update` regenerates this file; re-apply this block and the signing block below.
 def strataVersion = new JsonSlurper().parse(file('../../package.json')).version
 def strataVersionCode = strataVersion.tokenize('.').collect { it as int }.with { it[0] * 10000 + it[1] * 100 + it[2] }
-
-plugins {
-    id 'com.android.application'
-}
 
 def twaManifest = [
     applicationId: 'com.pbbgvault.strata',
