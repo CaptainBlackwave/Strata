@@ -10,6 +10,7 @@ import { t } from '../../strings';
 import { canVibrate, prefersReducedMotion } from '../../audio';
 import { hapticsSwitch } from '../../logic/haptics';
 import { offlineReady } from '../../update';
+import { syncAccountRow } from './account';
 
 let leaveAction: (() => void) | null = null;
 
@@ -79,6 +80,7 @@ export function openSettings(): void {
   syncHaptics();
   syncRealistic();
   $('offline-status').hidden = !offlineReady(); // A3: once the service worker has cached the game
+  syncAccountRow(); // ADR-0002 §3: only while this device is signed in
   for (const v of VOLUMES) syncSlider(v);
   $('btn-home').hidden = layers.has(homeEl); // already Home when opened from Home
   openLayer(settingsEl, $('set-sound'));

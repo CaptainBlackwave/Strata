@@ -22,6 +22,7 @@ import { repairSaveProfile, wireProfile } from './screens/sheets/profile';
 import { wireScenes } from './screens/sheets/scenes';
 import { wireSettings } from './screens/sheets/settings';
 import { wireTransfer } from './screens/sheets/transfer';
+import { wireAccount } from './screens/sheets/account';
 import { wireWeekly } from './screens/sheets/weekly';
 import { wireTrack } from './screens/sheets/track';
 import { wireStats } from './screens/sheets/stats';
@@ -110,6 +111,7 @@ function wireAll(): void {
   wireWin();
   wireSettings({ home: () => showHome(), tutorial: startTutorial });
   wireTransfer();
+  wireAccount();
   wireGuide();
   wireOnboarding();
   wireKeys();

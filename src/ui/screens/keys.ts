@@ -1,5 +1,6 @@
 /** The global keyboard handler. */
 import { closeShare } from './sheets/share';
+import { closeDeleteAccount } from './sheets/account';
 import { currentHomeTab } from './home-tabs';
 import { $, btnNext, closeLayer, homeEl, layers, settingsEl, winEl } from '../dom';
 import { hasCommandModifier, keyToAction } from '../logic/keymap';
@@ -25,6 +26,10 @@ export function wireKeys(): void {
     }
     if (top === $('leave')) {
       if (e.key === 'Escape') closeLayer(top);
+      return;
+    }
+    if (top === $('delete-account')) {
+      if (e.key === 'Escape') closeDeleteAccount(); // not while a request is out
       return;
     }
     if (top === $('edit-profile')) {

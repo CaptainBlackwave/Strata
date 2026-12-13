@@ -140,6 +140,11 @@
             <button id="btn-whatsnew" data-s="whatsNew.button" class="secondary" type="button">What's new</button>
             <button id="btn-stats" data-s="stats.button" class="secondary" type="button">Your stats</button>
           </div>
+          <div id="account-row" class="account-row" hidden>
+            <h3 data-s="account.title" class="account-title">Account</h3>
+            <p id="account-who" class="account-who"></p>
+            <button id="btn-delete-account" data-s="account.delete" class="secondary account-delete" type="button">Delete account</button>
+          </div>
           <p id="offline-status" class="offline-status" hidden><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span data-s="worksOffline">Works offline</span></p>
         </div>
       </div>
@@ -347,6 +352,24 @@
             <button id="btn-keep-playing" data-s="keepPlaying" class="secondary" type="button">Keep playing</button>
             <button id="btn-leave" data-s="leave" class="secondary discard-btn" type="button">Leave</button>
           </div>
+        </div>
+      </div>
+      <div id="delete-account" class="cabinet discard-layer" hidden>
+        <div class="card cabinet-card discard-card delete-card" role="alertdialog" aria-modal="true" aria-labelledby="del-title" aria-describedby="del-text del-status">
+          <h2 id="del-title" data-s="account.confirmTitle">Delete your account?</h2>
+          <p id="del-text" class="leave-text"></p>
+          <p id="del-status" class="del-status" role="status" aria-live="polite"></p>
+          <form id="del-form" class="del-form" novalidate>
+            <div id="del-password-row" class="del-password-row" hidden>
+              <label for="del-password" data-s="account.password" class="transfer-label">Your password</label>
+              <input id="del-password" type="password" autocomplete="current-password" class="del-password" aria-describedby="del-status" />
+            </div>
+            <div id="del-actions" class="sheet-row">
+              <button id="btn-del-keep" data-s="account.keep" class="secondary" type="button">Keep my account</button>
+              <button id="btn-del-confirm" data-s="account.confirm" class="secondary discard-btn" type="submit">Delete</button>
+            </div>
+          </form>
+          <div id="del-done" class="sheet-row" hidden><button id="btn-del-ok" data-s="account.ok" class="primary" type="button">OK</button></div>
         </div>
       </div>
       <div id="other-tab" class="cabinet other-tab-layer" hidden>
