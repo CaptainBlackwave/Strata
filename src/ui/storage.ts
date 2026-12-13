@@ -359,6 +359,7 @@ export function whatsNewDue(save: Pick<SaveData, 'seenWhatsNew'>, version: strin
 
 let savesPaused = false;
 let saveError: (() => void) | null = null;
+let saveWritten: (() => void) | null = null;
 
 /**
  * Stops (`true`) or resumes every {@link writeSave}. Paused while another tab owns the save,
@@ -366,6 +367,16 @@ let saveError: (() => void) | null = null;
  */
 export function pauseSaves(paused: boolean): void {
   savesPaused = paused;
+}
+
+/** Whether saves are paused: another tab owns the save (D57). Cloud sync waits too. */
+export function savesArePaused(): boolean {
+  return savesPaused;
+}
+
+/** Sets what runs after each successful write, or `null` for nothing: cloud sync schedules an upload (ADR-0002 §4). */
+export function onSaveWritten(fn: (() => void) | null): void {
+  saveWritten = fn;
 }
 
 /** Sets what runs when a write fails (full or blocked storage), or `null` for nothing (TD-14). */
@@ -385,6 +396,29 @@ export function writeSave(save: SaveData, store: KeyValueStore | null = defaultS
     store.setItem(KEY, JSON.stringify(save));
   } catch {
     saveError?.(); // storage full or blocked: progress isn't kept, and the player is told once
+    return;
+  }
+  saveWritten?.();
+}
+
+/** Where the id of the last carry from the old address is kept (strata-o3f), apart from the save. */
+const CARRY_MARK = 'strata.carry.v1';
+
+/** The id of the last carry this device applied or offered, or null (strata-o3f, src/ui/logic/carry.ts). */
+export function readCarryMark(store: KeyValueStore | null = defaultStore()): string | null {
+  try {
+    return store?.getItem(CARRY_MARK) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Keeps the id of a carry just applied or offered, so the same one is never offered again. */
+export function writeCarryMark(id: string, store: KeyValueStore | null = defaultStore()): void {
+  try {
+    store?.setItem(CARRY_MARK, id);
+  } catch {
+    /* blocked storage: the carry may be offered again, which is harmless */
   }
 }
 

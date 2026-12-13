@@ -1,0 +1,60 @@
+# Strata on strata.pbbgvault.com: Apache on the Enhance server (ADR-0002 §1, production/release/hosting-runbook.md).
+# Vite copies this file into dist/, so every deploy ships it. It does the job of tools/deploy/plesk-nginx-directives.conf,
+# which was for the old Plesk server. GitHub Pages ignores it.
+
+Options -Indexes
+AddType application/manifest+json .webmanifest
+
+# Apache would add a slash to /login before the rules below run, and they remove it: a redirect loop.
+# The slash rules are written out below instead.
+DirectorySlash Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Pulse (the accounts server) answers /api/ and /sanctum/ on this same origin, so the sign-in cookie is
+    # first-party. pulse.php sits beside this file on the server only; it loads Pulse's public/index.php.
+    # The service worker never caches either path. pulse.php itself is only reached through this rule.
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^pulse\.php$ - [R=404,L]
+    RewriteRule ^(api|sanctum)(/|$) pulse.php [L]
+
+    # Google sign-in comes back to /login, and the password reset email links to /reset-password?token=…
+    # Both are static pages; the address with a slash redirects to the one without, keeping the query.
+    RewriteRule ^(login|reset-password)/$ /$1 [R=301,L]
+    RewriteRule ^(login|reset-password)$ $1/index.html [L]
+
+    # The account deletion page (Google Play links to it) lives at /delete-account/.
+    RewriteRule ^delete-account$ /delete-account/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Light security headers that do not block the game (index.html has one inline boot script).
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+    # The pages, the worker and the manifest always revalidate, or a release never reaches players.
+    <FilesMatch "^(index\.html|sw\.js|manifest\.webmanifest)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <Files "sw.js">
+        Header set Service-Worker-Allowed "/"
+    </Files>
+
+    # Sign-in, password reset and account deletion carry tokens: never pass their address on.
+    <If "%{REQUEST_URI} =~ m#^/(login|reset-password|delete-account)(/|$)#">
+        Header always set Referrer-Policy "no-referrer"
+    </If>
+
+    # Hashed build files never change, so browsers and Cloudflare may keep them for a year.
+    <If "%{REQUEST_URI} =~ m#^/assets/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+
+    # The Android app's link file: JSON, short cache so a new signing key takes effect quickly.
+    <Files "assetlinks.json">
+        ForceType application/json
+        Header set Cache-Control "public, max-age=300"
+    </Files>
+</IfModule>

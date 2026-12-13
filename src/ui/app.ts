@@ -4,11 +4,12 @@ import { knownShells } from '../core/collection';
 import { type BoosterId } from '../core/economy';
 import { launchLevel } from '../core/levels';
 import { DICE_SVG } from './avatars';
-import { whatsNewDue, writeSave } from './storage';
+import { type SaveData, importSave, readCarryMark, saveStored, whatsNewDue, writeCarryMark, writeSave } from './storage';
+import { carryId, decideCarry, parseCarry, withoutCarry } from './logic/carry';
 import { parseLaunch } from './logic/launch';
 import { keepShare } from './logic/onboarding';
 import { t } from './strings';
-import { $, toolButtons } from './dom';
+import { $, showToast, toolButtons } from './dom';
 import { assistsOnMainThread, prefetcher, startLevel, startTutorial, wireBoard } from './screens/board';
 import { openWhatsNew, showHome, wireHome } from './screens/home';
 import { wireOtherTab } from './screens/other-tab';
@@ -21,7 +22,9 @@ import { wireGuide } from './screens/sheets/guide';
 import { repairSaveProfile, wireProfile } from './screens/sheets/profile';
 import { wireScenes } from './screens/sheets/scenes';
 import { wireSettings } from './screens/sheets/settings';
-import { wireTransfer } from './screens/sheets/transfer';
+import { offerCarry, wireTransfer } from './screens/sheets/transfer';
+import { wireAccount } from './screens/sheets/account';
+import { wireCloudSync } from './screens/cloud-sync';
 import { wireWeekly } from './screens/sheets/weekly';
 import { wireTrack } from './screens/sheets/track';
 import { wireStats } from './screens/sheets/stats';
@@ -32,7 +35,7 @@ import { watchForUpdates } from './update';
 import { wireNativeFeel } from './native-feel';
 import { applyStyles, wireStyles } from './screens/sheets/styles';
 import { wireWin } from './screens/win';
-import { BOOSTER_NAMES, config, state } from './state';
+import { BOOSTER_NAMES, audio, config, state } from './state';
 import { applyTheme, currentTheme } from './theme';
 
 /** Reads a string from the table by key, with `a.b` for nested groups. Undefined if absent or not a string. */
@@ -55,9 +58,35 @@ function applyStrings(): void {
   $('btn-reroll').innerHTML = DICE_SVG;
 }
 
+/** A save carried from the old address (strata-o3f): already applied, or to offer once the screens are wired. */
+type Carry = { kind: 'applied' } | { kind: 'offer'; code: string; save: SaveData };
+
+/**
+ * Reads `#carry=` (strata-o3f, src/ui/logic/carry.ts) and takes it off the address at once, so a reload
+ * or a shared link never carries it again. A device with no progress takes the save now, before boot
+ * repairs and writes it; a device with progress is offered it on the save-code sheet. Either way the
+ * carry is marked, so an icon from the old address (which sends the same save each launch) asks once.
+ */
+function takeCarry(): Carry | null {
+  const code = parseCarry(location.hash);
+  if (code === null) return null;
+  history.replaceState(history.state, '', location.pathname + location.search + withoutCarry(location.hash));
+  const save = importSave(code, config);
+  const id = carryId(code);
+  const decision = decideCarry({ id, imported: save, stored: saveStored(), local: state.save, last: readCarryMark() });
+  if (decision === 'ignore' || !save) return null;
+  writeCarryMark(id);
+  if (decision === 'ask') return { kind: 'offer', code, save };
+  state.save = save;
+  state.level = save.level;
+  audio.configure(save.settings);
+  return { kind: 'applied' };
+}
+
 /** Starts Strata: fills the labels, repairs the save, wires every screen, then shows Home (or the QA level). */
 export function boot(): void {
   initBoardMode(); // sprint 19 S2: ?board=gpu (or the dev flag) turns the canvas board on
+  const carry = takeCarry(); // strata-o3f: before the save is repaired and written below
   const launch = parseLaunch(location.search); // ?level=N (QA, D3), ?daily=YYYY-MM-DD (O3), ?weekly=YYYY-Www (D82), ?challenge=N&pours=P (sharing §3.2)
   applyStrings();
   state.save.shells = knownShells(state.save.shells, config); // D26: before the profile repair counts them
@@ -83,7 +112,9 @@ export function boot(): void {
     showHome();
     if (launch.kind !== 'none') history.replaceState(history.state, '', location.pathname + location.hash); // a reload or the installed app opens Home
     const shared = launch.kind === 'daily' ? { daily: launch.date } : launch.kind === 'weekly' ? { weekly: launch.week } : launch.kind === 'challenge' ? { challenge: launch.level, pours: launch.pours } : null;
-    if (shared && state.save.tutorialDone) openShared(shared);
+    if (carry?.kind === 'applied') showToast(t.carried); // strata-o3f
+    else if (carry?.kind === 'offer') offerCarry(carry.code, carry.save);
+    else if (shared && state.save.tutorialDone) openShared(shared);
     else if (whatsNewDue(state.save)) openWhatsNew($('btn-play')); // once per version, never on a first install (D52)
     // A new player's shared link opens Home: the tutorial comes first, and keepShare (above) offers the
     // link on the tutorial's win card (D82 R2).
@@ -110,6 +141,8 @@ function wireAll(): void {
   wireWin();
   wireSettings({ home: () => showHome(), tutorial: startTutorial });
   wireTransfer();
+  wireAccount();
+  wireCloudSync(); // after wireAccount: it reads who is signed in (ADR-0002 §4)
   wireGuide();
   wireOnboarding();
   wireKeys();

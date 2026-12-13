@@ -16,8 +16,8 @@
     <meta property="og:site_name" content="Strata" />
     <meta property="og:title" content="Strata: a calm seaside sand-sort puzzle" />
     <meta property="og:description" content="A calm seaside sand-sort puzzle: pour the sand, sort the colours, seal the jars. Free, no ads, and it plays offline." />
-    <meta property="og:url" content="https://captainblackwave.github.io/Strata/" />
-    <meta property="og:image" content="https://captainblackwave.github.io/Strata/og.png" />
+    <meta property="og:url" content="https://strata.pbbgvault.com/" />
+    <meta property="og:image" content="https://strata.pbbgvault.com/og.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -25,7 +25,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Strata: a calm seaside sand-sort puzzle" />
     <meta name="twitter:description" content="A calm seaside sand-sort puzzle: pour the sand, sort the colours, seal the jars. Free, no ads, and it plays offline." />
-    <meta name="twitter:image" content="https://captainblackwave.github.io/Strata/og.png" />
+    <meta name="twitter:image" content="https://strata.pbbgvault.com/og.png" />
     <meta name="twitter:image:alt" content="The word Strata beside five glass jars of coloured sand on a pale beach." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -140,6 +140,20 @@
             <button id="btn-whatsnew" data-s="whatsNew.button" class="secondary" type="button">What's new</button>
             <button id="btn-stats" data-s="stats.button" class="secondary" type="button">Your stats</button>
           </div>
+          <div id="account-row" class="account-row" hidden>
+            <h3 data-s="account.title" class="account-title">Account</h3>
+            <p id="account-who" class="account-who"></p>
+            <p id="account-sync" class="account-sync" hidden></p>
+            <div id="account-out" class="account-actions" hidden>
+              <button id="btn-acct-google" data-s="account.google" class="secondary account-btn" type="button">Continue with Google</button>
+              <button id="btn-acct-email" data-s="account.useEmail" class="secondary account-btn" type="button">Use email</button>
+            </div>
+            <div id="account-in" class="account-actions" hidden>
+              <button id="btn-sign-out" data-s="account.signOut" class="secondary account-btn" type="button">Sign out</button>
+              <button id="btn-delete-account" data-s="account.delete" class="secondary account-btn account-delete" type="button">Delete account</button>
+            </div>
+            <p id="account-status" class="account-status" role="status" aria-live="polite"></p>
+          </div>
           <p id="offline-status" class="offline-status" hidden><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span data-s="worksOffline">Works offline</span></p>
         </div>
       </div>
@@ -154,6 +168,30 @@
           <textarea id="transfer-paste" class="transfer-code" rows="3" spellcheck="false" autocomplete="off" aria-describedby="transfer-status"></textarea>
           <p id="transfer-status" class="transfer-status" aria-live="polite"></p>
           <button id="btn-restore-code" class="secondary transfer-btn" type="button">Restore from code</button>
+        </div>
+      </div>
+      <div id="account-email" class="sheet" hidden>
+        <div class="card sheet-card" role="dialog" aria-modal="true" aria-labelledby="acct-title">
+          <div class="sheet-head"><h2 id="acct-title" data-s="account.emailTitle" class="sheet-title">Sign in with email</h2><button id="btn-close-acct" data-s-title="close" data-s-label="close" class="icon-btn sheet-x" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
+          <form id="acct-form" class="acct-form" novalidate>
+            <div id="acct-username-row" hidden>
+              <label for="acct-username" data-s="account.usernameLabel" class="transfer-label">Username</label>
+              <input id="acct-username" type="text" autocomplete="nickname" autocapitalize="off" spellcheck="false" maxlength="30" class="acct-input" aria-describedby="acct-username-help acct-username-error" />
+              <small id="acct-username-help" data-s="account.usernameHelp" class="acct-help">Letters, numbers, dots, dashes and underscores.</small>
+              <p id="acct-username-error" class="acct-error" hidden></p>
+            </div>
+            <label for="acct-email" data-s="account.emailLabel" class="transfer-label">Email</label>
+            <input id="acct-email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" class="acct-input" aria-describedby="acct-email-error" />
+            <p id="acct-email-error" class="acct-error" hidden></p>
+            <label for="acct-password" data-s="account.passwordLabel" class="transfer-label">Password</label>
+            <input id="acct-password" type="password" autocomplete="current-password" class="acct-input" aria-describedby="acct-password-help acct-password-error" />
+            <small id="acct-password-help" data-s="account.passwordHelp" class="acct-help" hidden>At least 8 characters.</small>
+            <p id="acct-password-error" class="acct-error" hidden></p>
+            <button id="btn-acct-forgot" data-s="account.forgot" class="ghost acct-forgot" type="button">Forgot password?</button>
+            <p id="acct-status" class="del-status" role="status" aria-live="polite"></p>
+            <button id="btn-acct-submit" data-s="account.signInButton" class="primary acct-submit" type="submit">Sign in</button>
+            <button id="btn-acct-switch" data-s="account.toCreate" class="ghost acct-switch" type="button">New here? Create an account</button>
+          </form>
         </div>
       </div>
       <div id="scenes" class="sheet" hidden>
@@ -346,6 +384,34 @@
           <div class="sheet-row">
             <button id="btn-keep-playing" data-s="keepPlaying" class="secondary" type="button">Keep playing</button>
             <button id="btn-leave" data-s="leave" class="secondary discard-btn" type="button">Leave</button>
+          </div>
+        </div>
+      </div>
+      <div id="delete-account" class="cabinet discard-layer" hidden>
+        <div class="card cabinet-card discard-card delete-card" role="alertdialog" aria-modal="true" aria-labelledby="del-title" aria-describedby="del-text del-status">
+          <h2 id="del-title" data-s="account.confirmTitle">Delete your account?</h2>
+          <p id="del-text" class="leave-text"></p>
+          <p id="del-status" class="del-status" role="status" aria-live="polite"></p>
+          <form id="del-form" class="del-form" novalidate>
+            <div id="del-password-row" class="del-password-row" hidden>
+              <label for="del-password" data-s="account.password" class="transfer-label">Your password</label>
+              <input id="del-password" type="password" autocomplete="current-password" class="del-password" aria-describedby="del-status" />
+            </div>
+            <div id="del-actions" class="sheet-row">
+              <button id="btn-del-keep" data-s="account.keep" class="secondary" type="button">Keep my account</button>
+              <button id="btn-del-confirm" data-s="account.confirm" class="secondary discard-btn" type="submit">Delete</button>
+            </div>
+          </form>
+          <div id="del-done" class="sheet-row" hidden><button id="btn-del-ok" data-s="account.ok" class="primary" type="button">OK</button></div>
+        </div>
+      </div>
+      <div id="cloud-choice" class="cabinet discard-layer" hidden>
+        <div class="card cabinet-card discard-card" role="alertdialog" aria-modal="true" aria-labelledby="cloud-title" aria-describedby="cloud-text">
+          <h2 id="cloud-title" data-s="cloud.chooseTitle">Which progress do you keep?</h2>
+          <p id="cloud-text" data-s="cloud.chooseText" class="leave-text"></p>
+          <div class="cloud-choices">
+            <button id="btn-cloud-local" class="secondary" type="button"></button>
+            <button id="btn-cloud-cloud" class="secondary" type="button"></button>
           </div>
         </div>
       </div>

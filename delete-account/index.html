@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6ecd9" />
+    <!-- Google Play's account deletion page for Strata (ADR-0002 §3). Not indexed: it is linked from the
+         store listing, the game's Settings and the deletion email. The token in a link stays in the #fragment. -->
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="How to delete your Strata account, and what is deleted." />
+    <title>Delete your Strata account</title>
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
+  </head>
+  <body>
+    <main class="sheet">
+      <p class="brand"><img src="../icon.svg" alt="" width="28" height="28" /> Strata</p>
+      <h1 id="title">Delete your Strata account</h1>
+
+      <!-- The live region reads each change of step aloud. -->
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <section id="view-request" data-view="request">
+        <p>
+          Strata plays fully without an account. If you made one to keep your progress in the cloud, you can delete
+          it in the game or here.
+        </p>
+        <h2>In the game</h2>
+        <p>Open <strong>Settings</strong>, then <strong>Account</strong>, then <strong>Delete account</strong>.</p>
+        <h2>Here, by email</h2>
+        <form id="request-form" novalidate>
+          <label for="email">Your account's email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-help email-error" />
+          <p id="email-help" class="help">We'll send a link that deletes the account. It works once, for 60 minutes.</p>
+          <p id="email-error" class="field-error" hidden>Please enter an email address, like name@example.com.</p>
+          <button type="submit" class="button">Email me a link</button>
+        </form>
+      </section>
+
+      <section id="view-sent" data-view="sent" hidden>
+        <p>
+          If that email has a Strata account, we've sent it a link. Open it on any device within 60 minutes to finish.
+          Nothing is deleted until you do.
+        </p>
+        <p>No email? Check your spam folder, or <a href="./" data-action="restart">ask for a new link</a>.</p>
+      </section>
+
+      <section id="view-confirm" data-view="confirm" hidden>
+        <p>
+          This deletes your Strata account, its cloud save and its sign-in, straight away.
+          <strong>It can't be undone.</strong>
+        </p>
+        <div class="actions">
+          <button type="button" id="confirm-button" class="button danger">Delete my account</button>
+          <a class="button quiet" href="../">Keep my account</a>
+        </div>
+      </section>
+
+      <section id="view-deleted" data-view="deleted" hidden>
+        <p>Your Strata account has been deleted. Thank you for playing.</p>
+        <p>
+          Progress kept on your own phone stays there until you clear the app's data. If you made the account on
+          this device, the game will play on without it.
+        </p>
+        <p><a class="button" href="../">Back to Strata</a></p>
+      </section>
+
+      <section id="view-expired" data-view="expired" hidden>
+        <p>Nothing was deleted. Each link works once, for 60 minutes.</p>
+        <p><a class="button" href="./" data-action="restart">Ask for a new link</a></p>
+      </section>
+
+      <section id="view-error" data-view="error" hidden>
+        <p>Nothing changed. Check your connection and try again in a minute.</p>
+        <p><button type="button" class="button" id="retry-button">Try again</button></p>
+      </section>
+
+      <section class="facts" aria-labelledby="facts-title">
+        <h2 id="facts-title">What is deleted</h2>
+        <ul>
+          <li>Your account: its email address and its Google sign-in link.</li>
+          <li>Your cloud save.</li>
+          <li>The record of which cosmetic packs belong to the account.</li>
+        </ul>
+        <p>All of it is deleted at once. Copies in our server backups are gone within 30 days.</p>
+        <h2>What stays</h2>
+        <ul>
+          <li>Progress saved on your own device, until you clear the app's data or uninstall it.</li>
+          <li>
+            Cosmetic packs you bought on Google Play belong to your Google account: they come back when you play
+            Strata on that account again. Google keeps its own record of the purchase.
+          </li>
+        </ul>
+        <h2>No account?</h2>
+        <p>
+          Then Strata keeps nothing about you on our server: everything is on your device. Uninstalling the app, or
+          clearing its data, removes it.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="/src/pages/delete-account/main.ts"></script>
+  </body>
+</html>

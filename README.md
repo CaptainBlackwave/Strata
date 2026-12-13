@@ -3,9 +3,9 @@
 A calm, phone-first sort puzzle. Pour layers of coloured sand between glass jars at a
 sunny seaside stall until every jar holds one colour.
 
-**Play:** https://captainblackwave.github.io/Strata/. On a phone, use *Add to Home Screen*
-for a full-screen app icon. Every push to `main` re-runs the tests and redeploys
-(`.github/workflows/deploy-pages.yml`).
+**Play:** https://strata.pbbgvault.com/. On a phone, use *Add to Home Screen* for a full-screen
+app icon. Every push to `main` re-runs the tests and redeploys it (`.github/workflows/deploy-strata-host.yml`),
+and the GitHub Pages mirror at https://lfstudio-x-blackwave-studios.github.io/Strata/ (`deploy-pages.yml`).
 
 ```bash
 npm install

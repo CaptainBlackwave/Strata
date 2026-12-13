@@ -24,7 +24,7 @@ None.
 **U1. Holly caps on board 25's sealed jars.**
 - The run confirmed that board 25 starts with `#board.festive-board` and that `--cork-sprig` is set on its jars.
 - The quick-win harness restores the board with `beginSession(state, false)`, which drops the festive flag, so the sealed-jar shots show plain corks. That is a harness artifact: in the game, only `startEvent` passes the flag.
-- The GPU board was not exercised: headless Chromium fell back to the DOM board.
+- The GPU board was not exercised: the run forced the DOM board with `?board=dom` (see the header). *Corrected 2026-12-12:* this line first said headless Chromium fell back to the DOM board. It does not: Playwright's Chromium in the cloud container has WebGL2 (SwiftShader) in both the headless shell and full headless mode, and `?board=gpu` draws the board on a WebGL2 canvas with no errors. Future rehearsals can cover the GPU board; real-device frame rate still needs a phone.
 - Covered by the art check.
 
 ## What passed

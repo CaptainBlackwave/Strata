@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6ecd9" />
+    <!-- Opened from Pulse's password reset email (ADR-0002 §3). The token arrives in the query; the page
+         removes it from the address bar at once. Not indexed, and no referrer leaves the page. -->
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Set a new Strata password</title>
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
+  </head>
+  <body>
+    <main class="sheet">
+      <p class="brand"><img src="../icon.svg" alt="" width="28" height="28" /> Strata</p>
+      <h1 id="title">Set a new password</h1>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <section data-view="form">
+        <p id="for-email"></p>
+        <form id="reset-form" novalidate>
+          <label for="password">New password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-help password-error" />
+          <p id="password-help" class="help">At least 8 characters. This signs the account out everywhere else.</p>
+          <p id="password-error" class="field-error" hidden></p>
+          <button type="submit" class="button" id="reset-button">Save my new password</button>
+        </form>
+      </section>
+
+      <section data-view="message" hidden>
+        <p id="message"></p>
+        <p><a class="button" id="back" href="/">Back to Strata</a></p>
+      </section>
+    </main>
+    <script type="module" src="/src/pages/reset-password/main.ts"></script>
+  </body>
+</html>

@@ -1,5 +1,7 @@
 /** The global keyboard handler. */
 import { closeShare } from './sheets/share';
+import { closeDeleteAccount, closeEmailSheet } from './sheets/account';
+import { closeCloudChoice } from './cloud-sync';
 import { currentHomeTab } from './home-tabs';
 import { $, btnNext, closeLayer, homeEl, layers, settingsEl, winEl } from '../dom';
 import { hasCommandModifier, keyToAction } from '../logic/keymap';
@@ -25,6 +27,18 @@ export function wireKeys(): void {
     }
     if (top === $('leave')) {
       if (e.key === 'Escape') closeLayer(top);
+      return;
+    }
+    if (top === $('delete-account')) {
+      if (e.key === 'Escape') closeDeleteAccount(); // not while a request is out
+      return;
+    }
+    if (top === $('cloud-choice')) {
+      if (e.key === 'Escape') closeCloudChoice(); // keeps this device's save, the one being played
+      return;
+    }
+    if (top === $('account-email')) {
+      if (e.key === 'Escape') closeEmailSheet(); // not while a request is out; Enter submits the form
       return;
     }
     if (top === $('edit-profile')) {

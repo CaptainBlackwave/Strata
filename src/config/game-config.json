@@ -1063,6 +1063,11 @@
       "clamOpen": [6, 30, 10]
     }
   },
+  "accounts": {
+    "$comment": "Optional accounts on Pulse (ADR-0002 §3, D246; strata-f4a). The Sign in row shows only where the game is served from host, and only while enabled is true. On since 2026-12-13, when the Pulse install with cloud save (strata-2xi) passed its two-browser check on the live server. A device that already holds a sign-in always sees Sign out and Delete account.",
+    "enabled": true,
+    "host": "strata.pbbgvault.com"
+  },
   "onboarding": {
     "$comment": "Install and onboarding (design/gdd/systems-index.md D78, sprint 11 O1; sprint 21 A1, D179). installAfterLevels: levels cleared before the Add to Home Screen card may show on Home. installMaxAsks: the most times it ever asks. installGapDays: the fewest days between two asks. homeHintLevel: the level whose first clear adds the one-time line pointing to Home and the daily (R1, D81).",
     "installAfterLevels": 5,

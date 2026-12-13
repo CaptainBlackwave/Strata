@@ -13,7 +13,7 @@ function meta(key: string): string | undefined {
 }
 const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
 /** The one place the site's address is written down (D124). */
-const SITE = 'https://captainblackwave.github.io/Strata/';
+const SITE = 'https://strata.pbbgvault.com/';
 const IMAGE = { file: 'og.png', width: 1200, height: 630 };
 
 describe('link preview (sharing §3.3)', () => {

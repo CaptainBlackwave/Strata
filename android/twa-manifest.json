@@ -1,0 +1,41 @@
+{
+  "packageId": "com.pbbgvault.strata",
+  "host": "strata.pbbgvault.com",
+  "name": "Strata",
+  "launcherName": "Strata",
+  "display": "standalone",
+  "themeColor": "#F6ECD9",
+  "themeColorDark": "#0E1A30",
+  "navigationColor": "#F6ECD9",
+  "navigationColorDark": "#0E1A30",
+  "navigationDividerColor": "#F6ECD9",
+  "navigationDividerColorDark": "#0E1A30",
+  "backgroundColor": "#F6ECD9",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://strata.pbbgvault.com/icon-512.png",
+  "maskableIconUrl": "https://strata.pbbgvault.com/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "strata-upload"
+  },
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://strata.pbbgvault.com/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": false,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://strata.pbbgvault.com/",
+  "minSdkVersion": 24,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "displayOverride": []
+}

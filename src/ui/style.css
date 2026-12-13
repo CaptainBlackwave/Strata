@@ -7899,3 +7899,155 @@ canvas {
   touch-action: none;
 }
 
+
+/* ===== Settings > Account and the "Delete account" dialog (ADR-0002 §3, strata-f4a) ===== */
+.account-row {
+  margin: var(--sp-4) 0 var(--sp-1);
+  padding-top: var(--sp-3);
+  border-top: 2px dashed var(--surface-2);
+}
+.account-row[hidden],
+.account-actions[hidden],
+.del-password-row[hidden],
+.del-form[hidden],
+#del-done[hidden],
+#acct-username-row[hidden],
+.acct-help[hidden],
+.acct-error[hidden] {
+  display: none;
+}
+/* Two buttons side by side; they stack when large text leaves no room. */
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.account-btn {
+  flex: 1 1 12em;
+}
+.account-status {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-2);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+.account-status:empty {
+  margin: 0;
+}
+/* The email sheet: the same boxes as the delete dialog's password. */
+.acct-input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--sp-3);
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--ink-soft); /* 3:1 or more against the card (WCAG 1.4.11) */
+  border-radius: var(--r-m);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.acct-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.acct-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.acct-help {
+  display: block;
+  margin-top: var(--sp-1);
+  font-size: var(--fs-2);
+  color: var(--ink-soft);
+}
+.acct-error {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-2);
+  font-weight: var(--fw-bold);
+  color: var(--danger);
+}
+.acct-submit {
+  margin-top: var(--sp-4);
+}
+.acct-forgot {
+  margin-top: var(--sp-2);
+}
+.acct-forgot[hidden] {
+  display: none;
+}
+.acct-switch {
+  display: block;
+  width: 100%;
+  margin: var(--sp-3) 0 var(--sp-1);
+}
+.account-title {
+  margin: 0;
+  font-size: var(--fs-3);
+  font-weight: var(--fw-bold);
+}
+.account-who {
+  margin: var(--sp-1) 0 var(--sp-3);
+  font-size: var(--fs-2);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere; /* a long email wraps instead of widening the sheet */
+}
+/* Cloud save's quiet status (ADR-0002 §2): a line under the email, never a dialog. */
+.account-sync {
+  margin: calc(-1 * var(--sp-2)) 0 var(--sp-3);
+  font-size: var(--fs-2);
+  color: var(--ink-soft);
+}
+.account-sync[hidden] { display: none; }
+/* The rare "which progress?" choice: two full-width buttons, stacked so long labels wrap. */
+.cloud-choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.cloud-choices button {
+  width: 100%;
+  white-space: normal;
+}
+/* Destructive, but not the loudest thing in Settings: red text on the usual secondary button. */
+.account-delete {
+  width: 100%;
+  color: var(--danger);
+  font-weight: var(--fw-bold);
+}
+.delete-card {
+  text-align: start;
+}
+.delete-card #del-text {
+  overflow-wrap: anywhere;
+}
+.del-status {
+  min-height: 0;
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-2);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+/* Kept rendered when empty: a live region that appears with its text is often not read. */
+.del-status:empty {
+  margin: 0;
+}
+.del-password {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--sp-3);
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--ink-soft); /* 3:1 or more against the card, so the box's edge is seen (WCAG 1.4.11) */
+  border-radius: var(--r-m);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.del-password:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.del-password-row .transfer-label {
+  margin-top: var(--sp-3);
+}
