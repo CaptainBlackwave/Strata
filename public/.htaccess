@@ -19,10 +19,11 @@ DirectorySlash Off
     RewriteRule ^pulse\.php$ - [R=404,L]
     RewriteRule ^(api|sanctum)(/|$) pulse.php [L]
 
-    # Google sign-in comes back to /login, and the password reset email links to /reset-password?token=…
-    # Both are static pages; the address with a slash redirects to the one without, keeping the query.
-    RewriteRule ^(login|reset-password)/$ /$1 [R=301,L]
-    RewriteRule ^(login|reset-password)$ $1/index.html [L]
+    # Google sign-in comes back to /login, the password reset email links to /reset-password?token=…, and
+    # Google Play links to the privacy policy at /privacy. All are static pages; the address with a slash
+    # redirects to the one without, keeping the query.
+    RewriteRule ^(login|reset-password|privacy)/$ /$1 [R=301,L]
+    RewriteRule ^(login|reset-password|privacy)$ $1/index.html [L]
 
     # The account deletion page (Google Play links to it) lives at /delete-account/.
     RewriteRule ^delete-account$ /delete-account/ [R=301,L]

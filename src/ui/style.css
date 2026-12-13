@@ -7934,6 +7934,24 @@ canvas {
 .account-status:empty {
   margin: 0;
 }
+/* The privacy policy link (strata-tno): always shown, with or without the Account row. Scene ink for contrast
+   in every scene, and a full-size touch target. */
+.account-privacy {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-2);
+}
+.account-privacy a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-underline-offset: 2px;
+}
+.account-privacy a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
 /* The email sheet: the same boxes as the delete dialog's password. */
 .acct-input {
   width: 100%;
