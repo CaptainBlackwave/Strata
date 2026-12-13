@@ -15,11 +15,16 @@ describe('accountsOffered', () => {
     expect(accountsOffered(ON, 'captainblackwave.github.io', '')).toBe(false);
   });
 
-  it('a local build can turn it on with ?accounts=1, for testing; nowhere else can', () => {
+  it('a local build can turn it on with ?accounts=1, for testing', () => {
     expect(accountsOffered({ ...ON, enabled: false }, 'localhost', '?accounts=1')).toBe(true);
     expect(accountsOffered({ ...ON, enabled: false }, '127.0.0.1', '?level=3&accounts=1')).toBe(true);
     expect(accountsOffered({ ...ON, enabled: false }, 'localhost', '')).toBe(false);
-    expect(accountsOffered({ ...ON, enabled: false }, 'strata.pbbgvault.com', '?accounts=1')).toBe(false);
+  });
+
+  it('the Pulse host can be tried with ?accounts=1 before it is switched on; no other host can', () => {
+    expect(accountsOffered({ ...ON, enabled: false }, 'strata.pbbgvault.com', '?accounts=1')).toBe(true);
+    expect(accountsOffered({ ...ON, enabled: false }, 'strata.pbbgvault.com', '?accounts=0')).toBe(false);
+    expect(accountsOffered({ ...ON, enabled: false }, 'captainblackwave.github.io', '?accounts=1')).toBe(false);
   });
 
   it('ships switched off until cloud save exists', () => {

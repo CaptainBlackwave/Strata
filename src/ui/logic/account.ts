@@ -15,12 +15,14 @@ export interface AccountsConfig {
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
 
 /**
- * Whether Settings offers Sign in here: on the Pulse host while switched on, or on a local build opened
- * with `?accounts=1` for testing. Elsewhere (the GitHub Pages mirror) there is no server to sign in to.
+ * Whether Settings offers Sign in here: on the Pulse host while switched on, or opened with `?accounts=1`
+ * on the Pulse host (to try the live server before switching it on) or on a local build. Elsewhere
+ * (the GitHub Pages mirror) there is no server to sign in to.
  */
 export function accountsOffered(cfg: AccountsConfig, hostname: string, search: string): boolean {
-  if (LOCAL_HOSTS.has(hostname)) return new URLSearchParams(search).get('accounts') === '1';
-  return cfg.enabled && hostname === cfg.host;
+  const asked = new URLSearchParams(search).get('accounts') === '1';
+  if (LOCAL_HOSTS.has(hostname)) return asked;
+  return hostname === cfg.host && (cfg.enabled || asked);
 }
 
 /** Pulse usernames are letters, numbers, `_`, `.` and `-`. Kept short for Settings. */
