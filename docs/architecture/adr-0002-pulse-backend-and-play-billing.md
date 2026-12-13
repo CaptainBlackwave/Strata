@@ -1,6 +1,6 @@
 # ADR-0002: Pulse Engine as a headless backend, and cosmetic packs through Google Play Billing
 
-**Status:** Proposed (owner direction 2026-12-12; decisions D245–D247). Moves to accepted when the owner signs off on this document.
+**Status:** Accepted (owner sign-off 2026-12-13; decisions D245–D248, D249).
 **Amends:** `design/game-brief.md` (pillar 3, the anti-pillars and out-of-scope lines) and `platform.online` in `project.yaml` once the first online feature ships.
 
 ## Context
@@ -54,6 +54,8 @@ and routes `/api/` and `/sanctum/` (and the Reverb socket, if used) to Laravel. 
 - **Account deletion** (Play policy): a "Delete account" row in Settings and a web page at
   `strata.pbbgvault.com/delete-account`, both calling a new Pulse endpoint that deletes the account, its cloud
   save and its entitlement links. Purchases stay with the player's Google account and are restored by Play.
+- Copies in the server's database backups are gone within **30 days** of a deletion (the backups' retention;
+  owner, 2026-12-13, D249). The deletion page, the privacy policy and the Data safety form say so.
 
 ### 4. Cloud save
 - The whole `strata.save.v2` document is the unit of sync. The server stores it with a `revision` number, the
