@@ -22,7 +22,7 @@ export interface PulseDeps {
 
 /** Sends JSON requests to Pulse with the session cookie and the CSRF token. */
 export interface PulseHttp {
-  send(method: 'GET' | 'POST' | 'DELETE', path: string, body?: Record<string, unknown>): Promise<PulseResponse>;
+  send(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, body?: Record<string, unknown>): Promise<PulseResponse>;
 }
 
 /** The value of cookie `name` in a `document.cookie` string, still encoded, or null. */

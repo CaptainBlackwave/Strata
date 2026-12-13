@@ -110,13 +110,16 @@ curl -s "https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.
 
 ## When the Pulse instance is installed (accounts)
 
-1. Install Pulse for `strata.pbbgvault.com` with the `strata-account` plugin (private repo
+1. Install Pulse for `strata.pbbgvault.com` with the `strata-account` and `strata-cloud-save` plugins (private repo
    `CaptainBlackwave/strata-backend`; its README lists the `.env` settings: `APP_URL`, `FRONTEND_URL`,
    `SESSION_LIFETIME`, `SESSION_SECURE_COOKIE`, and the Google OAuth redirect URI).
 2. Uncomment the `/api/` and `/sanctum/` proxy blocks in the nginx directives and set Pulse's port.
 3. Check: `curl -sI https://strata.pbbgvault.com/sanctum/csrf-cookie` answers 204 and sets `XSRF-TOKEN`.
-4. Accounts stay hidden until `accounts.enabled` is `true` in `src/config/game-config.json` (planned with
-   cloud save, strata-2xi). To try them before that, run a local build with `?accounts=1` against a test instance.
+4. Try it before players see it: open `https://strata.pbbgvault.com/?accounts=1`, create an account, play a level,
+   then open the same address in another browser, sign in, and check the progress arrives (Settings → Account
+   says "Progress from your account loaded"). Delete the test account from Settings.
+5. Turn it on: set `accounts.enabled` to `true` in `src/config/game-config.json` and deploy. Sign-in and cloud save
+   are built (strata-f4a, strata-2xi, D250); this switch is the release.
 
 ## Known limits
 

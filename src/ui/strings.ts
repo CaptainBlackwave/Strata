@@ -685,6 +685,22 @@ const en = {
       error: 'Something went wrong on our side, so nothing was deleted. Try again in a minute.',
     },
   },
+  /** Cloud save (ADR-0002 §4, strata-2xi): the quiet status under the account, and the rare choice dialog. */
+  cloud: {
+    sync: {
+      syncing: 'Saving to your account\u2026',
+      synced: 'Progress saved to your account.',
+      tookCloud: 'Progress from your account loaded.',
+      offline: 'Couldn\u2019t sync. Will try again.',
+      failed: 'Couldn\u2019t sync. Will try again.',
+      tooBig: 'This save is too big to keep in your account. It is still kept on this device.',
+    },
+    loaded: 'Progress from your account loaded',
+    chooseTitle: 'Which progress do you keep?',
+    chooseText: 'This device and your account are just as far along. Pick the one to keep; the other is replaced, coins and boosters included.',
+    keepDevice: (level: number) => `This device: level ${level}`,
+    keepCloud: (level: number, date: string) => (date ? `Your account: level ${level}, saved ${date}` : `Your account: level ${level}`),
+  },
   restoreWarning: (level: number, coins: number) => `This code is at level ${level} with ${coins} coins. Restoring replaces your progress on this device.`,
   codeInvalid: 'That isn\u2019t a Strata save code. Check you copied all of it.',
   restored: 'Progress restored',

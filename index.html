@@ -143,6 +143,7 @@
           <div id="account-row" class="account-row" hidden>
             <h3 data-s="account.title" class="account-title">Account</h3>
             <p id="account-who" class="account-who"></p>
+            <p id="account-sync" class="account-sync" hidden></p>
             <div id="account-out" class="account-actions" hidden>
               <button id="btn-acct-google" data-s="account.google" class="secondary account-btn" type="button">Continue with Google</button>
               <button id="btn-acct-email" data-s="account.useEmail" class="secondary account-btn" type="button">Use email</button>
@@ -402,6 +403,16 @@
             </div>
           </form>
           <div id="del-done" class="sheet-row" hidden><button id="btn-del-ok" data-s="account.ok" class="primary" type="button">OK</button></div>
+        </div>
+      </div>
+      <div id="cloud-choice" class="cabinet discard-layer" hidden>
+        <div class="card cabinet-card discard-card" role="alertdialog" aria-modal="true" aria-labelledby="cloud-title" aria-describedby="cloud-text">
+          <h2 id="cloud-title" data-s="cloud.chooseTitle">Which progress do you keep?</h2>
+          <p id="cloud-text" data-s="cloud.chooseText" class="leave-text"></p>
+          <div class="cloud-choices">
+            <button id="btn-cloud-local" class="secondary" type="button"></button>
+            <button id="btn-cloud-cloud" class="secondary" type="button"></button>
+          </div>
         </div>
       </div>
       <div id="other-tab" class="cabinet other-tab-layer" hidden>

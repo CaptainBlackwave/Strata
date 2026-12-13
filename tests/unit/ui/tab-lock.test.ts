@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import config from '../../../src/config/game-config.json';
 import type { EconomyConfig } from '../../../src/core/economy';
-import { type KeyValueStore, freshSave, loadSave, onSaveError, pauseSaves, writeSave } from '../../../src/ui/storage';
+import { type KeyValueStore, freshSave, loadSave, onSaveError, onSaveWritten, pauseSaves, savesArePaused, writeSave } from '../../../src/ui/storage';
 import { type TabChannel, type TabMessage, TabLock, isNewerClaim, storageChannel } from '../../../src/ui/tab-lock';
 
 const econ = config as unknown as EconomyConfig;
@@ -190,5 +190,22 @@ describe('writeSave while another tab owns the save (D57, TD-14)', () => {
       onSaveError(null);
     }
     expect(errors).toEqual([]);
+  });
+
+  it('tells cloud sync about each kept write, and not about failed or paused ones (ADR-0002 §4)', () => {
+    const written: string[] = [];
+    onSaveWritten(() => written.push('written'));
+    try {
+      writeSave(freshSave(econ), memory());
+      writeSave(freshSave(econ), { getItem: () => null, setItem: () => { throw new Error('QuotaExceededError'); } });
+      pauseSaves(true);
+      expect(savesArePaused()).toBe(true);
+      writeSave(freshSave(econ), memory());
+    } finally {
+      pauseSaves(false);
+      onSaveWritten(null);
+    }
+    expect(savesArePaused()).toBe(false);
+    expect(written).toEqual(['written']);
   });
 });

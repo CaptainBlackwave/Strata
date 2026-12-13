@@ -36,18 +36,40 @@ let leave: (action: () => void) => void = (action) => action();
 let busy = false;
 /** The email sheet's mode. */
 let creating = false;
+/** Told when this device signs in (the account) or out (null): cloud sync starts or forgets (ADR-0002 §4). */
+let accountChanged: (account: AccountRecord | null) => void = () => undefined;
+
+/** Sets who hears about sign-in and sign-out on this device (`screens/cloud-sync.ts`). */
+export function onAccountChange(fn: (account: AccountRecord | null) => void): void {
+  accountChanged = fn;
+}
+
+/** Whether sign-in is offered on this host (`accounts.enabled`, the Pulse host or `?accounts=1`). */
+export function accountsAreOffered(): boolean {
+  return offered;
+}
+
+/** This device's account record, or null. */
+export function currentSignIn(): AccountRecord | null {
+  return readAccount(store);
+}
 
 const deleteDialog = () => $('delete-account');
 const emailSheet = () => $('account-email');
 
 function signedIn(account: AccountRecord): void {
+  const before = readAccount(store);
   writeAccount(store, account);
   syncAccountRow();
+  if (before?.email !== account.email) accountChanged(account);
 }
 
-function forget(): void {
+/** Forgets this device's sign-in (signed out, deleted, or the session ended elsewhere). The save stays. */
+export function forget(): void {
+  const had = readAccount(store);
   clearAccount(store);
   syncAccountRow();
+  if (had) accountChanged(null);
 }
 
 /** Shows the Account row for this device: signed in, signed out with Sign in, or nothing. */

@@ -1,7 +1,7 @@
 /** The save-code sheet (decision D16): copy this device's code, restore from a pasted one. */
 import { knownShells } from '../../../core/collection';
 import { type FocusTarget } from '../../layers';
-import { exportSave, importSave, writeSave } from '../../storage';
+import { type SaveData, exportSave, importSave, writeSave } from '../../storage';
 import { t } from '../../strings';
 import { $, closeLayer, openLayer, settingsEl, showToast } from '../../dom';
 import { startLevel } from '../board';
@@ -55,7 +55,15 @@ export function restoreSaveCode(): void {
     $('transfer-status').textContent = t.restoreWarning(imported.level, imported.wallet.coins);
     return;
   }
-  state.save = imported;
+  replaceSave(imported, t.restored);
+}
+
+/**
+ * Replaces this device's save with `save` (a restored code, or the cloud's save), keeps it, and goes Home
+ * with `toast`. Settings and the save-code sheet close if open.
+ */
+export function replaceSave(save: SaveData, toast: string): void {
+  state.save = save;
   state.save.shells = knownShells(state.save.shells, config); // D26
   repairSaveProfile();
   writeSave(state.save);
@@ -63,7 +71,7 @@ export function restoreSaveCode(): void {
   applyTheme(currentTheme());
   closeLayer($('transfer'), false);
   closeLayer(settingsEl, false); // the sheet was opened over Settings
-  showToast(t.restored);
+  showToast(toast);
   startLevel(state.save.level);
   showHome();
 }

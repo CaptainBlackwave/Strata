@@ -58,19 +58,28 @@ and routes `/api/` and `/sanctum/` (and the Reverb socket, if used) to Laravel. 
   owner, 2026-12-13, D249). The deletion page, the privacy policy and the Data safety form say so.
 
 ### 4. Cloud save
-- The whole `strata.save.v2` document is the unit of sync. The server stores it with a `revision` number, the
-  `exportSave` version and `updated_at`. It is opaque JSON to Pulse; Strata validates it with `loadSave` on download.
-- **Upload:** after a change, debounced (about 30 s), on `visibilitychange` to hidden, and on sign-in. Each upload
+- The whole `strata.save.v2` document is the unit of sync, sent as its save code (`exportSave`: `STRATA1:` and
+  base64 JSON, amended 2026-12-13, D250). The server stores it with a `revision` number, the code's version
+  (`schema`, 1) and `updated_at`. It is opaque to Pulse, and as base64 Laravel's input trimming cannot change it;
+  Strata repairs it field by field with `importSave` on download.
+- **Upload:** after a save write, debounced (30 s), on `visibilitychange` to hidden, and on sign-in. Each upload
   sends the revision it was based on; the server refuses a stale revision (HTTP 409) and returns the newer save.
+- **Download:** a full sync at start, when the game comes back to the front, and after sign-in. This device keeps
+  `strata.cloud.v1` (the account's email, the last synced revision and a hash of the code then), so it can tell
+  who changed: only this device → upload; only the cloud (another device played) → take the cloud's save without
+  comparing; both, or never synced with this account → the conflict rule below (`planSync` in `src/net/cloud-save.ts`).
 - **Conflicts** (a 409, or a first sign-in on a device with progress): a pure function in `src/core/`
   (`chooseSave(local, cloud)`) picks the save with more progress, compared in order: highest `level`, then cleared
   Perfect count, then owned shells, then lifetime pours. If neither is ahead on any of these, the player picks
-  "This device" or "Cloud" (each shown with level and date).
+  "This device" or "Your account" (each with its level; the account's also with its date). Escape keeps this device's.
 - **Never merge wallets.** Coins and booster charges come only from the chosen save, so two devices can never add
   their coins together. Owned cosmetics come from entitlements (section 5), not from the save, so the losing save
   loses no bought pack.
-- New Pulse plugin: **`strata-cloud-save`** (one table: `user_id`, `revision`, `schema`, `data`, `updated_at`;
-  `GET` and `PUT /api/v1/strata/save`; save size capped at 256 KB).
+- New Pulse plugin: **`strata-cloud-save`** (one table, `strata_cloud_saves`: `user_id`, `revision`, `schema`,
+  `data`, `updated_at`, cascading on the user; `GET` and `PUT /api/plugins/strata-cloud-save/save`, the path Pulse
+  gives plugin routes; save code capped at 256 KB). Built in `CaptainBlackwave/strata-backend`.
+- Failures stay quiet (§2): one line under the account in Settings ("Couldn't sync. Will try again."). A save
+  loaded from the account also shows a toast.
 
 ### 5. Packaging and purchases
 - **Trusted Web Activity** built with Bubblewrap, package id `com.pbbgvault.strata` (final id to confirm before

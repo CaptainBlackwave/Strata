@@ -7991,6 +7991,24 @@ canvas {
   color: var(--ink-soft);
   overflow-wrap: anywhere; /* a long email wraps instead of widening the sheet */
 }
+/* Cloud save's quiet status (ADR-0002 §2): a line under the email, never a dialog. */
+.account-sync {
+  margin: calc(-1 * var(--sp-2)) 0 var(--sp-3);
+  font-size: var(--fs-2);
+  color: var(--ink-soft);
+}
+.account-sync[hidden] { display: none; }
+/* The rare "which progress?" choice: two full-width buttons, stacked so long labels wrap. */
+.cloud-choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.cloud-choices button {
+  width: 100%;
+  white-space: normal;
+}
 /* Destructive, but not the loudest thing in Settings: red text on the usual secondary button. */
 .account-delete {
   width: 100%;

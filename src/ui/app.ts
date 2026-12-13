@@ -23,6 +23,7 @@ import { wireScenes } from './screens/sheets/scenes';
 import { wireSettings } from './screens/sheets/settings';
 import { wireTransfer } from './screens/sheets/transfer';
 import { wireAccount } from './screens/sheets/account';
+import { wireCloudSync } from './screens/cloud-sync';
 import { wireWeekly } from './screens/sheets/weekly';
 import { wireTrack } from './screens/sheets/track';
 import { wireStats } from './screens/sheets/stats';
@@ -112,6 +113,7 @@ function wireAll(): void {
   wireSettings({ home: () => showHome(), tutorial: startTutorial });
   wireTransfer();
   wireAccount();
+  wireCloudSync(); // after wireAccount: it reads who is signed in (ADR-0002 §4)
   wireGuide();
   wireOnboarding();
   wireKeys();
