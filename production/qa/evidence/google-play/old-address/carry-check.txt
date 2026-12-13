@@ -1,0 +1,17 @@
+ok   A lands on the new site with the fragment removed: https://strata.pbbgvault.com/
+ok   A takes the old save at once (level 12)
+ok   A coins came across (345)
+ok   A toast says so
+ok   A no save-code sheet
+ok   A again: the same carry is ignored, new progress kept (13)
+ok   A again: no sheet
+ok   B the redirect kept the query: https://captainblackwave.github.io/Strata/?daily=2026-12-13 https://strata.pbbgvault.com/?daily=2026-12-13
+ok   B fragment removed: https://strata.pbbgvault.com/
+ok   B sheet is open with the old save in the paste box
+ok   B status names level 12 and 345 coins
+ok   B nothing replaced before a tap (3)
+ok   B first tap only warns (3)
+ok   B second tap restores (12)
+ok   C no save: plain redirect, no fragment: https://strata.pbbgvault.com/
+ok   C deep link goes to the same page: https://strata.pbbgvault.com/delete-account/
+ALL PASSED

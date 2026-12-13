@@ -76,6 +76,16 @@ export function replaceSave(save: SaveData, toast: string): void {
   showHome();
 }
 
+/**
+ * Opens the save-code sheet with the save carried from the old address in the paste box (strata-o3f),
+ * on a device that has progress of its own. Restore still takes two taps, as for a pasted code.
+ */
+export function offerCarry(code: string, carried: SaveData): void {
+  openTransfer(null);
+  $<HTMLTextAreaElement>('transfer-paste').value = code;
+  $('transfer-status').textContent = t.carryOffer(carried.level, carried.wallet.coins);
+}
+
 /** Wires the save-code sheet. */
 export function wireTransfer(): void {
   $('btn-savecode').addEventListener('click', () => openTransfer($('btn-savecode')));
