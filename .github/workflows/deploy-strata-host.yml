@@ -60,12 +60,24 @@ jobs:
           rsync -rlt --chmod=D755,F644 --delay-updates -e "$SSH" "${ENTRY[@]}" dist/ "$TARGET:$DEST/"
           rsync -rlt --chmod=F644 -e "$SSH" dist/index.html dist/sw.js dist/manifest.webmanifest "$TARGET:$DEST/"
       - name: Check the live site
+        env:
+          TARGET: ${{ secrets.STRATA_SSH_TARGET }}
+          ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+        # Asks the server itself, past Cloudflare: Bot Fight Mode challenges curl from GitHub's runners (403),
+        # while real visitors get the page. The origin's certificate is self-signed, hence -k.
         run: |
-          set -e
-          base=https://strata.pbbgvault.com
+          set -eo pipefail
+          site=strata.pbbgvault.com
+          host=${TARGET#*@}
+          ip=$(getent ahostsv4 "$host" | awk 'NR==1 { print $1 }')
+          test -n "$ip"
+          echo "::add-mask::$ip"
+          get() { curl -sk --resolve "$site:443:$ip" "$@"; }
           for path in / /sw.js /manifest.webmanifest; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$base$path"); echo "$path $code"; test "$code" = 200
+            code=$(get -o /dev/null -w '%{http_code}' "https://$site$path"); echo "$path $code"; test "$code" = 200
           done
-          if [ -n "${{ vars.ANDROID_CERT_SHA256 }}" ]; then
-            curl -sf "$base/.well-known/assetlinks.json" | grep -q '"com.pbbgvault.strata"'
+          get -f "https://$site/" | cmp - dist/index.html
+          echo "The server's index.html is this build's"
+          if [ -n "$ANDROID_CERT_SHA256" ]; then
+            get -f "https://$site/.well-known/assetlinks.json" | grep -q '"com.pbbgvault.strata"'
           fi
