@@ -27,8 +27,11 @@ describe('accountsOffered', () => {
     expect(accountsOffered({ ...ON, enabled: false }, 'captainblackwave.github.io', '?accounts=1')).toBe(false);
   });
 
-  it('ships switched off until cloud save exists', () => {
-    expect((config as unknown as { accounts: AccountsConfig }).accounts).toEqual({ ...(config as unknown as { accounts: object }).accounts, enabled: false, host: 'strata.pbbgvault.com' });
+  it('ships switched on, for the Pulse host only', () => {
+    const accounts = (config as unknown as { accounts: AccountsConfig }).accounts;
+    expect(accounts).toEqual({ ...(config as unknown as { accounts: object }).accounts, enabled: true, host: 'strata.pbbgvault.com' });
+    expect(accountsOffered(accounts, 'strata.pbbgvault.com', '')).toBe(true);
+    expect(accountsOffered(accounts, 'captainblackwave.github.io', '')).toBe(false);
   });
 });
 
