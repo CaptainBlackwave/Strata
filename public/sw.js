@@ -125,6 +125,22 @@ async function cacheAssets(cache, html, prune = true) {
   return complete;
 }
 
+/**
+ * What the worker does with a request (ADR-0002 §2): 'page' for the game page (network-first, kept as
+ * the offline copy), 'file' for the game's other same-origin files, and null to leave it to the
+ * network untouched: other origins, the Pulse API under api/ (never cached), and any other page on
+ * the site, such as delete-account/, which must never replace the offline game.
+ */
+function routeOf(url, mode, scope) {
+  const u = new URL(url);
+  const root = new URL(scope);
+  if (u.origin !== root.origin || !u.pathname.startsWith(root.pathname)) return null;
+  const rest = u.pathname.slice(root.pathname.length);
+  if (rest === 'api' || rest.startsWith('api/')) return null;
+  if (mode === 'navigate') return rest === '' || rest === 'index.html' ? 'page' : null;
+  return 'file';
+}
+
 /** Tells every open window that offline play is ready (O4). The page shows a one-time toast. */
 async function notifyOfflineReady() {
   for (const client of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) client.postMessage({ type: OFFLINE_READY });
@@ -163,8 +179,10 @@ function register() {
 
   self.addEventListener('fetch', (event) => {
     const req = event.request;
-    if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-    if (req.mode === 'navigate') {
+    if (req.method !== 'GET') return;
+    const route = routeOf(req.url, req.mode, self.registration.scope);
+    if (route === null) return;
+    if (route === 'page') {
       event.respondWith(
         (async () => {
           const cache = await caches.open(CACHE);
@@ -220,5 +238,5 @@ function register() {
 }
 
 // Under Node (unit tests) export the pure helpers; in the worker, register the listeners.
-if (typeof module !== 'undefined') module.exports = { assetsOf, refsOf, referencedUrls, staleAssets, isComplete, fetchInit, OFFLINE_READY };
+if (typeof module !== 'undefined') module.exports = { assetsOf, refsOf, referencedUrls, staleAssets, isComplete, fetchInit, routeOf, OFFLINE_READY };
 else register();
