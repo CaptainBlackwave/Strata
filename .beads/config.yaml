@@ -72,6 +72,6 @@
 # - github.token    → use GITHUB_TOKEN env var instead
 
 sync:
-    remote: "git+https://github.com/CaptainBlackwave/Strata"
+    remote: "git+https://github.com/LFStudio-x-Blackwave-Studios/Strata"
 export:
     auto: true

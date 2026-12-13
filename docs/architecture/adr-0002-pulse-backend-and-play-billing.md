@@ -77,7 +77,7 @@ and routes `/api/` and `/sanctum/` (and the Reverb socket, if used) to Laravel. 
   loses no bought pack.
 - New Pulse plugin: **`strata-cloud-save`** (one table, `strata_cloud_saves`: `user_id`, `revision`, `schema`,
   `data`, `updated_at`, cascading on the user; `GET` and `PUT /api/plugins/strata-cloud-save/save`, the path Pulse
-  gives plugin routes; save code capped at 256 KB). Built in `CaptainBlackwave/strata-backend`.
+  gives plugin routes; save code capped at 256 KB). Built in `LFStudio-x-Blackwave-Studios/strata-backend`.
 - Failures stay quiet (§2): one line under the account in Settings ("Couldn't sync. Will try again."). A save
   loaded from the account also shows a toast.
 

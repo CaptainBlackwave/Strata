@@ -39,7 +39,11 @@ repository: they are in the owner's notes and in GitHub secrets.
   (added by the owner). The origin still serves Enhance's self-signed certificate, which "Full" accepts;
   a Let's Encrypt certificate comes with the other pbbgvault names before any move to "Full (strict)".
 
-## 2. Owner: let GitHub deploy (about 10 minutes)
+## 2. Let GitHub deploy (done 2026-12-13)
+
+Set on `LFStudio-x-Blackwave-Studios/Strata`, with a key made only for this deploy (`strata-github-deploy` on the
+site in Enhance; the private half is in the owner's secrets folder). The workflow runs once it is on `main`.
+
 
 Repository settings → Secrets and variables → Actions. The repository is public, so the address goes in secrets.
 
@@ -122,7 +126,7 @@ curl -s "https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.
 Installed and checked on 2026-12-13 (section 1; evidence in `production/qa/evidence/google-play/live-server/`).
 
 1. To update the plugins: copy `plugins/strata-account/` and `plugins/strata-cloud-save/` from
-   `CaptainBlackwave/strata-backend` into `app/backend/app/Plugins/`, then `php artisan app:register-plugins`
+   `LFStudio-x-Blackwave-Studios/strata-backend` into `app/backend/app/Plugins/`, then `php artisan app:register-plugins`
    and `php artisan config:cache`, as the site user.
 2. Check: `curl -sI https://strata.pbbgvault.com/sanctum/csrf-cookie` answers 204 and sets `XSRF-TOKEN`.
 3. Try it before players see it: open `https://strata.pbbgvault.com/?accounts=1`, create an account, then open the
@@ -140,7 +144,8 @@ Installed and checked on 2026-12-13 (section 1; evidence in `production/qa/evide
 
 - The deploy keeps old hashed files in `assets/` so open tabs keep working. Clear files older than a few
   releases by hand now and then.
-- `index.html`'s link-preview address is still the GitHub Pages one (`tests/unit/share/link-preview.test.ts`, D124).
-  Move it to `strata.pbbgvault.com` once the new host is the main address.
+- The repositories moved from `CaptainBlackwave` to the `LFStudio-x-Blackwave-Studios` organization on 2026-12-13, so the
+  GitHub Pages mirror moved to `lfstudio-x-blackwave-studios.github.io/Strata/`, and the old `captainblackwave.github.io/Strata/`
+  answers 404. The link preview (`index.html`, D124) now names `strata.pbbgvault.com`.
 - The Android build cannot run in the Claude cloud container (`dl.google.com` is blocked there), so the
   "Android bundle" workflow is the build check.

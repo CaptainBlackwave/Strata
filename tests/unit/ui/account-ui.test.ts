@@ -12,7 +12,7 @@ describe('accountsOffered', () => {
   it('offers sign-in only on the Pulse host, and only while switched on', () => {
     expect(accountsOffered(ON, 'strata.pbbgvault.com', '')).toBe(true);
     expect(accountsOffered({ ...ON, enabled: false }, 'strata.pbbgvault.com', '')).toBe(false);
-    expect(accountsOffered(ON, 'captainblackwave.github.io', '')).toBe(false);
+    expect(accountsOffered(ON, 'lfstudio-x-blackwave-studios.github.io', '')).toBe(false);
   });
 
   it('a local build can turn it on with ?accounts=1, for testing', () => {
@@ -24,14 +24,14 @@ describe('accountsOffered', () => {
   it('the Pulse host can be tried with ?accounts=1 before it is switched on; no other host can', () => {
     expect(accountsOffered({ ...ON, enabled: false }, 'strata.pbbgvault.com', '?accounts=1')).toBe(true);
     expect(accountsOffered({ ...ON, enabled: false }, 'strata.pbbgvault.com', '?accounts=0')).toBe(false);
-    expect(accountsOffered({ ...ON, enabled: false }, 'captainblackwave.github.io', '?accounts=1')).toBe(false);
+    expect(accountsOffered({ ...ON, enabled: false }, 'lfstudio-x-blackwave-studios.github.io', '?accounts=1')).toBe(false);
   });
 
   it('ships switched on, for the Pulse host only', () => {
     const accounts = (config as unknown as { accounts: AccountsConfig }).accounts;
     expect(accounts).toEqual({ ...(config as unknown as { accounts: object }).accounts, enabled: true, host: 'strata.pbbgvault.com' });
     expect(accountsOffered(accounts, 'strata.pbbgvault.com', '')).toBe(true);
-    expect(accountsOffered(accounts, 'captainblackwave.github.io', '')).toBe(false);
+    expect(accountsOffered(accounts, 'lfstudio-x-blackwave-studios.github.io', '')).toBe(false);
   });
 });
 
