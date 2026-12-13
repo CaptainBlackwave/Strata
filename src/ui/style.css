@@ -7907,10 +7907,78 @@ canvas {
   border-top: 2px dashed var(--surface-2);
 }
 .account-row[hidden],
+.account-actions[hidden],
 .del-password-row[hidden],
 .del-form[hidden],
-#del-done[hidden] {
+#del-done[hidden],
+#acct-username-row[hidden],
+.acct-help[hidden],
+.acct-error[hidden] {
   display: none;
+}
+/* Two buttons side by side; they stack when large text leaves no room. */
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.account-btn {
+  flex: 1 1 12em;
+}
+.account-status {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-2);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+.account-status:empty {
+  margin: 0;
+}
+/* The email sheet: the same boxes as the delete dialog's password. */
+.acct-input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--sp-3);
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--ink-soft); /* 3:1 or more against the card (WCAG 1.4.11) */
+  border-radius: var(--r-m);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.acct-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.acct-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.acct-help {
+  display: block;
+  margin-top: var(--sp-1);
+  font-size: var(--fs-2);
+  color: var(--ink-soft);
+}
+.acct-error {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-2);
+  font-weight: var(--fw-bold);
+  color: var(--danger);
+}
+.acct-submit {
+  margin-top: var(--sp-4);
+}
+.acct-forgot {
+  margin-top: var(--sp-2);
+}
+.acct-forgot[hidden] {
+  display: none;
+}
+.acct-switch {
+  display: block;
+  width: 100%;
+  margin: var(--sp-3) 0 var(--sp-1);
 }
 .account-title {
   margin: 0;

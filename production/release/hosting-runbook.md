@@ -108,6 +108,16 @@ curl -s "https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.
 - **Regenerating `android/`** with `bubblewrap update`: re-apply the two Strata blocks in `android/app/build.gradle`
   (version from `package.json`, and signing from the environment).
 
+## When the Pulse instance is installed (accounts)
+
+1. Install Pulse for `strata.pbbgvault.com` with the `strata-account` plugin (private repo
+   `CaptainBlackwave/strata-backend`; its README lists the `.env` settings: `APP_URL`, `FRONTEND_URL`,
+   `SESSION_LIFETIME`, `SESSION_SECURE_COOKIE`, and the Google OAuth redirect URI).
+2. Uncomment the `/api/` and `/sanctum/` proxy blocks in the nginx directives and set Pulse's port.
+3. Check: `curl -sI https://strata.pbbgvault.com/sanctum/csrf-cookie` answers 204 and sets `XSRF-TOKEN`.
+4. Accounts stay hidden until `accounts.enabled` is `true` in `src/config/game-config.json` (planned with
+   cloud save, strata-2xi). To try them before that, run a local build with `?accounts=1` against a test instance.
+
 ## Known limits
 
 - The deploy keeps old hashed files in `assets/` so open tabs keep working. Clear files older than a few

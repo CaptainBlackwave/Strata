@@ -27,6 +27,14 @@ describe('which requests the worker handles', () => {
     expect(sw.routeOf(SCOPE + 'api/v1/settings/public', 'same-origin', SCOPE)).toBeNull();
   });
 
+  it('Pulse\'s CSRF cookie route is never cached: a cached answer would set no cookie', () => {
+    expect(sw.routeOf(SCOPE + 'sanctum/csrf-cookie', 'same-origin', SCOPE)).toBeNull();
+  });
+
+  it('the Google sign-in return page is left to the network', () => {
+    expect(sw.routeOf(SCOPE + 'login?oauth_success=1', 'navigate', SCOPE)).toBeNull();
+  });
+
   it('the game\'s files still go through the cache', () => {
     expect(sw.routeOf(SCOPE + 'assets/index-Cb3UbzEx.js', 'cors', SCOPE)).toBe('file');
     expect(sw.routeOf(SCOPE + 'icon-192.png', 'no-cors', SCOPE)).toBe('file');

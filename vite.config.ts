@@ -30,7 +30,7 @@ function swBuildStamp(): Plugin {
 export default defineConfig({
   base: './',
   // Two pages: the game, and the account deletion page Google Play links to (ADR-0002 §3).
-  build: { outDir: 'dist', rollupOptions: { input: { main: 'index.html', deleteAccount: 'delete-account/index.html' } } },
+  build: { outDir: 'dist', rollupOptions: { input: { main: 'index.html', deleteAccount: 'delete-account/index.html', login: 'login/index.html', resetPassword: 'reset-password/index.html' } } },
   plugins: [swBuildStamp()],
   test: { include: ['tests/**/*.test.ts'], environment: 'node' },
 });

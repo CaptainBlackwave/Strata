@@ -143,7 +143,15 @@
           <div id="account-row" class="account-row" hidden>
             <h3 data-s="account.title" class="account-title">Account</h3>
             <p id="account-who" class="account-who"></p>
-            <button id="btn-delete-account" data-s="account.delete" class="secondary account-delete" type="button">Delete account</button>
+            <div id="account-out" class="account-actions" hidden>
+              <button id="btn-acct-google" data-s="account.google" class="secondary account-btn" type="button">Continue with Google</button>
+              <button id="btn-acct-email" data-s="account.useEmail" class="secondary account-btn" type="button">Use email</button>
+            </div>
+            <div id="account-in" class="account-actions" hidden>
+              <button id="btn-sign-out" data-s="account.signOut" class="secondary account-btn" type="button">Sign out</button>
+              <button id="btn-delete-account" data-s="account.delete" class="secondary account-btn account-delete" type="button">Delete account</button>
+            </div>
+            <p id="account-status" class="account-status" role="status" aria-live="polite"></p>
           </div>
           <p id="offline-status" class="offline-status" hidden><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span data-s="worksOffline">Works offline</span></p>
         </div>
@@ -159,6 +167,30 @@
           <textarea id="transfer-paste" class="transfer-code" rows="3" spellcheck="false" autocomplete="off" aria-describedby="transfer-status"></textarea>
           <p id="transfer-status" class="transfer-status" aria-live="polite"></p>
           <button id="btn-restore-code" class="secondary transfer-btn" type="button">Restore from code</button>
+        </div>
+      </div>
+      <div id="account-email" class="sheet" hidden>
+        <div class="card sheet-card" role="dialog" aria-modal="true" aria-labelledby="acct-title">
+          <div class="sheet-head"><h2 id="acct-title" data-s="account.emailTitle" class="sheet-title">Sign in with email</h2><button id="btn-close-acct" data-s-title="close" data-s-label="close" class="icon-btn sheet-x" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
+          <form id="acct-form" class="acct-form" novalidate>
+            <div id="acct-username-row" hidden>
+              <label for="acct-username" data-s="account.usernameLabel" class="transfer-label">Username</label>
+              <input id="acct-username" type="text" autocomplete="nickname" autocapitalize="off" spellcheck="false" maxlength="30" class="acct-input" aria-describedby="acct-username-help acct-username-error" />
+              <small id="acct-username-help" data-s="account.usernameHelp" class="acct-help">Letters, numbers, dots, dashes and underscores.</small>
+              <p id="acct-username-error" class="acct-error" hidden></p>
+            </div>
+            <label for="acct-email" data-s="account.emailLabel" class="transfer-label">Email</label>
+            <input id="acct-email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" class="acct-input" aria-describedby="acct-email-error" />
+            <p id="acct-email-error" class="acct-error" hidden></p>
+            <label for="acct-password" data-s="account.passwordLabel" class="transfer-label">Password</label>
+            <input id="acct-password" type="password" autocomplete="current-password" class="acct-input" aria-describedby="acct-password-help acct-password-error" />
+            <small id="acct-password-help" data-s="account.passwordHelp" class="acct-help" hidden>At least 8 characters.</small>
+            <p id="acct-password-error" class="acct-error" hidden></p>
+            <button id="btn-acct-forgot" data-s="account.forgot" class="ghost acct-forgot" type="button">Forgot password?</button>
+            <p id="acct-status" class="del-status" role="status" aria-live="polite"></p>
+            <button id="btn-acct-submit" data-s="account.signInButton" class="primary acct-submit" type="submit">Sign in</button>
+            <button id="btn-acct-switch" data-s="account.toCreate" class="ghost acct-switch" type="button">New here? Create an account</button>
+          </form>
         </div>
       </div>
       <div id="scenes" class="sheet" hidden>

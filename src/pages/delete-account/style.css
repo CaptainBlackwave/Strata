@@ -47,7 +47,9 @@ a { color: var(--primary); text-underline-offset: 2px; }
 .status:empty { display: none; }
 .status { font-weight: 700; margin: 0 0 12px; }
 label { display: block; font-weight: 700; margin: 4px 0 6px; }
-input[type='email'] {
+input[type='email'],
+input[type='text'],
+input[type='password'] {
   width: 100%;
   font: inherit;
   color: inherit;
@@ -57,7 +59,9 @@ input[type='email'] {
   border-radius: 12px;
   background: #fff;
 }
-input[type='email']:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
+input[type='email']:focus-visible,
+input[type='text']:focus-visible,
+input[type='password']:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
 input[aria-invalid='true'] { border-color: var(--danger); }
 .help { color: var(--ink-soft); font-size: 0.95rem; margin-top: 6px; }
 .field-error { color: var(--danger); font-weight: 700; }

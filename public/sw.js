@@ -128,7 +128,7 @@ async function cacheAssets(cache, html, prune = true) {
 /**
  * What the worker does with a request (ADR-0002 §2): 'page' for the game page (network-first, kept as
  * the offline copy), 'file' for the game's other same-origin files, and null to leave it to the
- * network untouched: other origins, the Pulse API under api/ (never cached), and any other page on
+ * network untouched: other origins, Pulse under api/ and sanctum/ (never cached), and any other page on
  * the site, such as delete-account/, which must never replace the offline game.
  */
 function routeOf(url, mode, scope) {
@@ -136,7 +136,8 @@ function routeOf(url, mode, scope) {
   const root = new URL(scope);
   if (u.origin !== root.origin || !u.pathname.startsWith(root.pathname)) return null;
   const rest = u.pathname.slice(root.pathname.length);
-  if (rest === 'api' || rest.startsWith('api/')) return null;
+  // Pulse (ADR-0002 §1): its API, and the route that sets the CSRF cookie, are never cached.
+  if (rest === 'api' || rest.startsWith('api/') || rest.startsWith('sanctum/')) return null;
   if (mode === 'navigate') return rest === '' || rest === 'index.html' ? 'page' : null;
   return 'file';
 }

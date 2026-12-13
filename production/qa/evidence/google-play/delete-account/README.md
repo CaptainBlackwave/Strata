@@ -2,7 +2,7 @@
 
 Issue: strata-7hy (B1 in `production/release/google-play-plan.md`). ADR-0002 §3.
 
-Taken 2026-12-13 from `npm run build` + `vite preview`, Chromium (Playwright), deviceScaleFactor 2,
+Taken 2026-12-13 (retaken after D248) from `npm run build` + `vite preview`, Chromium (Playwright), deviceScaleFactor 2,
 with the Pulse API (`/api/plugins/strata-account/…`) mocked by the script, since no server runs here.
 
 | File | Step |
@@ -16,7 +16,8 @@ with the Pulse API (`/api/plugins/strata-account/…`) mocked by the script, sin
 | `07-expired-412.png` | Link expired or used (410) |
 | `08-error-412.png` | Network failure, with Try again |
 
-Checked by the same script: no page errors; no cookies sent with either request; the token is gone from
+Checked by the same script: no page errors; both requests carry Laravel's CSRF token (`X-XSRF-TOKEN`, from the
+mocked `/sanctum/csrf-cookie`), since Pulse treats this origin as first-party (D248); the token is gone from
 the address bar after load; "Ask for a new link" returns to the form.
 
 The full-page shots end the beach gradient part way down and show white below it. That comes from the

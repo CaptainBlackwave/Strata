@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6ecd9" />
+    <!-- Where Pulse sends the browser back after Google sign-in (ADR-0002 §3). It finishes the sign-in and
+         returns to the game. Not indexed; a hand-off code arrives in the #fragment, so it stays out of logs. -->
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Signing in to Strata</title>
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
+  </head>
+  <body>
+    <main class="sheet">
+      <p class="brand"><img src="../icon.svg" alt="" width="28" height="28" /> Strata</p>
+      <h1 id="title">Signing in…</h1>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <section data-view="working">
+        <p>One moment while Strata finishes your Google sign-in.</p>
+      </section>
+
+      <section data-view="name" hidden>
+        <p>Welcome to Strata. Pick a username for your new account. Other players don't see it.</p>
+        <form id="name-form" novalidate>
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="nickname" autocapitalize="off" spellcheck="false" maxlength="30" required aria-describedby="username-help username-error" />
+          <p id="username-help" class="help">Letters, numbers, dots, dashes and underscores.</p>
+          <p id="username-error" class="field-error" hidden></p>
+          <button type="submit" class="button" id="name-button">Create my account</button>
+        </form>
+      </section>
+
+      <section data-view="message" hidden>
+        <p id="message"></p>
+        <p><a class="button" id="back" href="/">Back to Strata</a></p>
+      </section>
+    </main>
+    <script type="module" src="/src/pages/login/main.ts"></script>
+  </body>
+</html>

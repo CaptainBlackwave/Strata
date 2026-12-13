@@ -1,9 +1,11 @@
 /**
  * The /delete-account/ page (ADR-0002 §3): asks for a deletion link by email, or, opened from that
  * link, confirms the deletion. Rules live in `logic.ts`; this file only touches the DOM and the network.
- * The page never stores anything and sends no cookies (`credentials: 'omit'`).
+ * The page stores nothing. Pulse treats this origin as first-party, so each POST carries Laravel's CSRF
+ * token (`net/pulse.ts`); it needs no sign-in.
  */
 import './style.css';
+import { cookieValue, pulseHttp } from '../../net/pulse';
 import { type View, afterConfirm, afterRequest, apiBase, initialView, looksLikeEmail, tokenFromHash } from './logic';
 
 const STATUS: Record<View, string> = {
@@ -15,7 +17,8 @@ const STATUS: Record<View, string> = {
   error: "We couldn't reach Strata.",
 };
 
-const api = apiBase(location.href);
+const api = new URL(apiBase(location.href)).pathname;
+const http = pulseHttp({ origin: location.origin, fetchFn: (...a) => fetch(...a), readCookie: (name) => cookieValue(document.cookie, name) });
 // Read the token once, then drop it from the address bar and the history, so it is not left behind.
 const hashAtLoad = location.hash;
 const token = tokenFromHash(hashAtLoad);
@@ -32,19 +35,9 @@ function show(view: View): void {
   title.focus();
 }
 
-/** POSTs JSON and returns the status code, or 0 when the network failed. */
+/** POSTs JSON with the CSRF token and returns the status code, or 0 when the network failed. */
 async function post(path: string, body: Record<string, string>): Promise<number> {
-  try {
-    const res = await fetch(api + path, {
-      method: 'POST',
-      credentials: 'omit',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(body),
-    });
-    return res.status;
-  } catch {
-    return 0;
-  }
+  return (await http.send('POST', api + path, body)).status;
 }
 
 function busy(button: HTMLButtonElement, on: boolean, label: string): void {

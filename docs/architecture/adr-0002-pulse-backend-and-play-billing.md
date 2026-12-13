@@ -29,8 +29,10 @@ What Pulse does **not** have yet:
 
 ### 1. Hosting: one origin
 Strata gets its own Pulse instance at **`strata.pbbgvault.com`**. Nginx serves the Strata static build at `/`
-and routes `/api/` (and the Reverb socket, if used) to Laravel. One origin means:
-- no CORS setup, and Sanctum cookies are not needed (the game uses bearer tokens);
+and routes `/api/` and `/sanctum/` (and the Reverb socket, if used) to Laravel. One origin means:
+- no CORS setup. Sanctum treats the origin as first-party, so the game signs in with Pulse's cookie session
+  and sends Laravel's CSRF token on every write (amended 2026-12-13, D248: Pulse gives browsers sessions,
+  never bearer tokens);
 - `/.well-known/assetlinks.json` for the Trusted Web Activity lives at the origin root (section 5);
 - GitHub Pages stays as a mirror for now and gets no shop or sign-in.
 
@@ -43,8 +45,10 @@ and routes `/api/` (and the Reverb socket, if used) to Laravel. One origin means
 
 ### 3. Accounts (optional)
 - Sign-in from Settings → Account: **Sign in with Google** (Pulse's Socialite Google provider) and email with a
-  password as the fallback. The token is a Sanctum token kept in `localStorage` (`strata.account.v1`), separate
-  from the save.
+  password as the fallback. The sign-in is Pulse's cookie session (D248). `localStorage` keeps only who is signed
+  in (`strata.account.v1`: email, username, whether the account has a password), for Settings to show offline,
+  separate from the save. Google sign-in returns to `/login`, a static page that finishes it (a new player picks
+  a username) and goes back to the game. Two-step sign-in accounts are not offered in the game.
 - No sign-in prompt on first run, at the win card or before buying. One gentle mention after the tutorial, and the
   Settings row.
 - **Account deletion** (Play policy): a "Delete account" row in Settings and a web page at
