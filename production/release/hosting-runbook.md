@@ -35,8 +35,9 @@ repository: they are in the owner's notes and in GitHub secrets.
   plugins copied into `app/backend/app/Plugins/`, registered and enabled. Pulse's shop plugins are disabled.
   The admin password is in the owner's secrets folder, never printed.
 - The site's crontab runs `php artisan schedule:run` and a `queue:work --stop-when-empty` every minute.
-- **Still the owner's:** Cloudflare DNS, an A record `strata` to the same server as the other pbbgvault
-  sites, proxied, SSL "Full". Let's Encrypt then issues the origin certificate by itself.
+- Cloudflare DNS: an A record `strata` to the same server as the other pbbgvault sites, proxied, SSL "Full"
+  (added by the owner). The origin still serves Enhance's self-signed certificate, which "Full" accepts;
+  a Let's Encrypt certificate comes with the other pbbgvault names before any move to "Full (strict)".
 
 ## 2. Owner: let GitHub deploy (about 10 minutes)
 
@@ -127,8 +128,8 @@ Installed and checked on 2026-12-13 (section 1; evidence in `production/qa/evide
 3. Try it before players see it: open `https://strata.pbbgvault.com/?accounts=1`, create an account, then open the
    same address in another browser, sign in, and check the progress arrives (Settings → Account says "Progress
    from your account loaded"). Delete the test account from Settings.
-4. Turn it on: set `accounts.enabled` to `true` in `src/config/game-config.json` and deploy. Sign-in and cloud save
-   are built (strata-f4a, strata-2xi, D250); this switch is the release.
+4. Turned on 2026-12-13: `accounts.enabled` is `true` in `src/config/game-config.json` (strata-f4a, strata-2xi,
+   D250), and the two-browser check passed again on the public address without `?accounts=1`.
 5. Email: Pulse's `.env` has `MAIL_MAILER=log` until the server's outbound mail is delivered to Gmail (the
    reverse DNS ticket with the hosting provider). Until then, password reset and emailed deletion links are
    written to the log, not sent. Signing in, cloud save and deleting from Settings do not need email.

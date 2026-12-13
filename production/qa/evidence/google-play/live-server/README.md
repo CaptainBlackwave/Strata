@@ -19,3 +19,11 @@ the typed confirmation, deletion, and the other device signed out with its sign-
 
 That check found that every plugin route shared one throttle counter per player, so five syncs used up the
 five-a-minute deletion limit (429). Fixed in `strata-backend` 1.0.1 with a regression test.
+
+## On the public address, switched on
+
+After the owner added the DNS record, both checks ran again through `https://strata.pbbgvault.com` and
+Cloudflare: 16 of 16 HTTP checks, and the two-browser check in the game build of `0fc5d59` (accounts switched
+on, opened without `?accounts=1`). Both passed, and their test accounts were deleted (the server then held only
+the admin account and no cloud saves). One earlier run of the browser check stopped on a network change on the
+test computer; its account was deleted by hand and the run repeated.
