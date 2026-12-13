@@ -704,6 +704,11 @@ const en = {
   restoreWarning: (level: number, coins: number) => `This code is at level ${level} with ${coins} coins. Restoring replaces your progress on this device.`,
   codeInvalid: 'That isn\u2019t a Strata save code. Check you copied all of it.',
   restored: 'Progress restored',
+  /** strata-o3f: progress carried from the old address onto a device with none of its own. */
+  carried: 'Your progress from the old Strata address is here',
+  /** strata-o3f: the save-code sheet, opened with the old address's save, on a device that has progress. */
+  carryOffer: (level: number, coins: number) =>
+    `Your save from the old Strata address is below: level ${level} with ${coins} coins. Tap Restore to use it instead of this device\u2019s progress, or close this to keep playing here.`,
   tutorialLift: 'Tap a jar to lift it',
   tutorialPour: 'Now tap the other jar to pour',
   tutorialDoneTitle: 'Nice pour!',

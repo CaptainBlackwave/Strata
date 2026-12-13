@@ -401,6 +401,27 @@ export function writeSave(save: SaveData, store: KeyValueStore | null = defaultS
   saveWritten?.();
 }
 
+/** Where the id of the last carry from the old address is kept (strata-o3f), apart from the save. */
+const CARRY_MARK = 'strata.carry.v1';
+
+/** The id of the last carry this device applied or offered, or null (strata-o3f, src/ui/logic/carry.ts). */
+export function readCarryMark(store: KeyValueStore | null = defaultStore()): string | null {
+  try {
+    return store?.getItem(CARRY_MARK) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** Keeps the id of a carry just applied or offered, so the same one is never offered again. */
+export function writeCarryMark(id: string, store: KeyValueStore | null = defaultStore()): void {
+  try {
+    store?.setItem(CARRY_MARK, id);
+  } catch {
+    /* blocked storage: the carry may be offered again, which is harmless */
+  }
+}
+
 const CODE_PREFIX = 'STRATA1:';
 
 /**
