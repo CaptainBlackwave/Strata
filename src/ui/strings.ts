@@ -632,6 +632,7 @@ const en = {
     opening: 'Opening Google\u2026',
     leaveForGoogle: 'Google sign-in opens in this window, and the board you\u2019re playing won\u2019t be kept.',
     delete: 'Delete account',
+    privacy: 'Privacy policy',
     emailTitle: 'Sign in with email',
     createTitle: 'Create an account',
     emailLabel: 'Email',

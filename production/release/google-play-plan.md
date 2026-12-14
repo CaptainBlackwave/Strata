@@ -66,6 +66,8 @@ and the account type cannot be changed later.
 - [ ] "Contains in-app purchases": yes, once the shop ships. "Contains ads": **no**.
 
 ### A6. Policy forms
+The answers for each form are in `play-policy-answers.md`, kept in step with the privacy policy (strata-tno).
+
 - [ ] **Privacy policy** at `https://strata.pbbgvault.com/privacy`: what is stored (email or Google id, cloud save,
       purchase records), why, for how long, how to delete it. No analytics, no ads, no location.
 - [ ] **Data safety form:** matches the privacy policy exactly. Data encrypted in transit: yes. Deletion: yes, in the
