@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Strata feature graphic</title>
+<style>
+/* Colours are the game's own (src/ui/style.css and the home jars). 1024x500, rendered by render-feature-graphic.cjs. */
+:root { --ink: #4a3b2c; --accent: #2a9d8f; --sea: #b9e0d6; --terra: #c8553d; --saffron: #f2a541; --lagoon: #2a9d8f; --plum: #7b4b94; --denim: #2f4f9a; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1024px; height: 500px; overflow: hidden; position: relative; font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif; background: linear-gradient(#fbf3e4, #f1dfc1); color: var(--ink); }
+.sea { position: absolute; left: 0; right: 0; top: 190px; height: 170px; background: linear-gradient(90deg, rgba(185,224,214,0) 0, var(--sea) 30%, var(--sea) 70%, rgba(185,224,214,0) 100%); opacity: .85; }
+.sea svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.text { position: absolute; left: 70px; top: 150px; }
+.text h1 { font-size: 138px; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+.text p { margin-top: 18px; font-size: 34px; font-weight: 700; color: #7d6a55; }
+.shelf { position: absolute; left: 540px; width: 420px; top: 388px; height: 22px; border-radius: 8px; background: linear-gradient(#d9b27a, #b8873f); box-shadow: 0 6px 0 rgba(90,70,50,.18); }
+.jar { position: absolute; bottom: 112px; width: 112px; border-radius: 16px 16px 44px 44px; border: 5px solid rgba(90,70,50,.55); background: rgba(255,255,255,.38); overflow: hidden; display: flex; flex-direction: column-reverse; }
+.jar i { display: block; height: 62px; }
+.cork { position: absolute; width: 74px; height: 28px; border-radius: 8px; background: linear-gradient(#d8a86b, #b7834a); border: 3px solid #9b6b38; }
+.shine { position: absolute; left: 14px; top: 12px; width: 9px; bottom: 30px; border-radius: 9px; background: rgba(255,255,255,.45); }
+</style></head><body>
+<div class="sea"><svg viewBox="0 0 1024 170" preserveAspectRatio="none"><path d="M0 50 C80 20 160 80 240 50 S400 20 480 50 S640 80 720 50 S900 20 1024 50" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><path d="M0 120 C90 90 170 150 260 120 S420 90 510 120 S680 150 760 120 S930 90 1024 120" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/></svg></div>
+<div class="text"><h1>Strata</h1><p>Sort the sand. Seal the jars.</p></div>
+<div class="shelf"></div>
+<!-- three jars, the layer order of the home screen -->
+<div class="jar" style="left:560px; height:206px"><div class="shine"></div><i style="background:var(--terra)"></i><i style="background:var(--saffron)"></i><i style="background:var(--lagoon)"></i></div>
+<div class="cork" style="left:579px; bottom:313px"></div>
+<div class="jar" style="left:700px; height:268px"><div class="shine"></div><i style="background:var(--lagoon)"></i><i style="background:var(--terra)"></i><i style="background:var(--saffron)"></i><i style="background:var(--saffron)"></i></div>
+<div class="cork" style="left:719px; bottom:375px"></div>
+<div class="jar" style="left:840px; height:206px"><div class="shine"></div><i style="background:var(--saffron)"></i><i style="background:var(--lagoon)"></i><i style="background:var(--terra)"></i></div>
+<div class="cork" style="left:859px; bottom:313px"></div>
+</body></html>
